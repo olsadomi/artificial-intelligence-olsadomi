@@ -263,6 +263,34 @@ with reference point `(n,n)`. `leaderboard_hypervolume()` reproduces the positiv
 hypervolume; the number displayed by ESA is its negative. Kaggle provides compute,
 but the JSON files are uploaded to ESA's Optimise portal—not to a Kaggle
 competition. See [`kaggle/README.md`](kaggle/README.md) for the complete procedure.
+
+### Experimental results
+
+Each graph submission contains the maximum permitted **20 decision vectors**. A
+decision vector has the form:
+
+```text
+[p_1, p_2, ..., p_n, t]
+```
+
+The first `n` values are a permutation of all graph vertices and `t` is the torso
+threshold. ESA converts every decision vector into an objective point `(width,t)`
+and scores the hypervolume covered by the complete set of 20 points. Consequently,
+the leaderboard score is not produced by one vector in isolation.
+
+The final experiment produced 60 vectors in total:
+
+| Instance | Decision vectors | Local hypervolume | ESA leaderboard score |
+|---|---:|---:|---:|
+| Small | 20 | 1,820,244 | -1,820,244 |
+| Medium | 20 | 1,645,417 | -1,645,417 |
+| Large | 20 | 4,793,347 | -4,793,347 |
+
+ESA minimizes the displayed score, so a more negative leaderboard value is
+better. The JSON submission files contain the complete permutations and thresholds;
+they are generated experiment artifacts rather than source code and are therefore
+not stored in this repository.
+
 Download the official graphs when needed:
 
 ```bash
